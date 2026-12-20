@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLUUN — Хувцасны дэлгүүр</title>
+<style>
+:root{--ink:#191b19;--muted:#777d77;--line:#e8e8e3;--paper:#fafaf7;--green:#254d3c;--sand:#e9e5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.topnote{text-align:center;background:#202720;color:#fff;padding:9px;font-size:11px;letter-spacing:1.3px}
+header{background:#fafaf7ed;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:28px;letter-spacing:5px;font-weight:900}.brand small{display:block;font-size:8px;letter-spacing:3px;font-weight:600;text-align:center;margin-top:-3px}
+.links{display:flex;gap:27px;font-size:12px;font-weight:700;letter-spacing:1px}
+.cartbtn{background:var(--green);color:white;border:0;border-radius:3px;padding:12px 17px;font-size:12px;font-weight:750;letter-spacing:.5px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:490px;background:#eae8e0;margin:22px 0 55px}
+.hero-copy{padding:clamp(28px,6vw,76px);display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:10px;letter-spacing:2.4px;font-weight:800;color:var(--green)}
+h1{font-size:clamp(43px,6vw,76px);letter-spacing:-4px;line-height:.98;margin:20px 0}
+.hero p{max-width:390px;color:#60665f;line-height:1.8;font-size:14px}
+.cta{align-self:flex-start;margin-top:18px;padding:15px 22px;background:var(--green);color:white;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero-art{background:linear-gradient(140deg,#c8c7bb,#e4ded1);display:grid;place-items:center;overflow:hidden;min-height:360px}
+.fashion-shape{font-size:clamp(100px,18vw,210px);filter:grayscale(1);opacity:.85}
+.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+h2{font-size:28px;letter-spacing:-1.1px;margin:0}.muted{color:var(--muted);font-size:12px;margin-top:7px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter{background:transparent;border:1px solid #d9dcd5;padding:10px 15px;font-size:11px;font-weight:750;color:#4b534c}
+.filter.active{background:var(--green);border-color:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:70px}
+.card{background:#fff;border:1px solid var(--line);min-width:0}
+.pic{height:255px;display:grid;place-items:center;position:relative;overflow:hidden;background:#e9e6de}
+.pic .emoji{font-size:88px;filter:grayscale(.75)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;padding:6px 8px;font-size:9px;font-weight:800;letter-spacing:.8px}
+.details{padding:15px}.details h3{font-size:13px;margin:0 0 6px}.details p{font-size:11px;color:var(--muted);margin:0}
+.price{font-weight:800;font-size:13px;margin:13px 0;color:var(--green)}
+.add{width:100%;border:1px solid #d5ded7;background:white;color:var(--green);padding:11px;font-size:10px;font-weight:800;letter-spacing:.8px}
+.add:hover{background:#eff3ef}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 70px}
+.benefit{border-top:1px solid var(--line);padding:18px 4px}.benefit b{font-size:12px}.benefit p{font-size:11px;color:var(--muted);line-height:1.6}
+footer{background:#202720;color:#f4f4ef;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot p{font-size:11px;color:#b8c0b7}
+.overlay{display:none;position:fixed;inset:0;background:#1119;z-index:20;justify-content:center;align-items:center;padding:15px}
+.dialog{background:#fff;max-width:490px;width:100%;max-height:85vh;overflow:auto;padding:25px}
+.close{float:right;border:0;background:#edf0eb;padding:8px 11px}.dialog h2{margin:10px 0 18px}
+.lineitem{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:12px}
+.checkout{width:100%;border:0;background:var(--green);color:white;padding:14px;margin-top:15px;font-weight:800}
+.disclaimer{background:#f5f1e7;color:#665a40;padding:12px;font-size:11px;line-height:1.6;margin-top:14px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.pic{height:220px}.hero{min-height:390px}.links{gap:12px}}
+@media(max-width:560px){.wrap{padding:0 15px}.nav{height:66px}.links{display:none}.hero{grid-template-columns:1fr;margin-top:12px}.hero-art{min-height:220px;grid-row:1}.hero-copy{padding:30px 24px}.grid{gap:10px}.pic{height:180px}.pic .emoji{font-size:66px}.sectiontop{align-items:start;flex-direction:column}.benefits{grid-template-columns:1fr}.foot{align-items:start;flex-direction:column}}
+</style></head>
+<body>
+<div class="topnote">SOLUUN · ӨДӨР БҮР ӨӨРИЙН ХЭВ МАЯГАА БҮТЭЭ</div>
+<header><div class="wrap nav">
+ <a class="brand" href="#">SOLUUN<small>WEAR YOUR WAY</small></a>
+ <nav class="links"><a href="#shop">ДЭЛГҮҮР</a><a href="#shop" onclick="setFilter('Эрэгтэй')">ЭРЭГТЭЙ</a><a href="#shop" onclick="setFilter('Эмэгтэй')">ЭМЭГТЭЙ</a><a href="#about">БИДНИЙ ТУХАЙ</a></nav>
+ <button class="cartbtn" onclick="openCart()">САГС · <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="hero-copy"><div class="kicker">ШИНЭ УЛИРАЛ · ШИНЭ ХЭВ МАЯГ</div><h1>ӨӨРИЙН<br>ХЭВ МАЯГ.</h1><p>SOLUUN — эрэгтэй, эмэгтэй хувцасны сонголтоо нэг дороос. Энгийн, цэгцтэй, өөртөө итгэлтэй.</p><a class="cta" href="#shop">ЦУГЛУУЛГЫГ ҮЗЭХ ↗</a></div>
+ <div class="hero-art"><div class="fashion-shape">◒</div></div>
+</section>
+<section id="shop">
+ <div class="sectiontop"><div><div class="kicker">SOLUUN COLLECTION</div><h2>Бүтээгдэхүүн</h2><div class="muted">Өөрт тохирох загвараа сонгоорой.</div></div><div class="muted" id="shown">6 бүтээгдэхүүн</div></div>
+ <div class="filters"><button class="filter active" onclick="setFilter('Бүгд',this)">БҮГД</button><button class="filter" onclick="setFilter('Эрэгтэй',this)">ЭРЭГТЭЙ</button><button class="filter" onclick="setFilter('Эмэгтэй',this)">ЭМЭГТЭЙ</button><button class="filter" onclick="setFilter('Аксессуар',this)">АКСЕССУАР</button></div>
+ <div class="grid" id="products"></div>
+</section>
+<section class="benefits" id="about">
+ <div class="benefit"><b>01 · ХЯЛБАР СОНГОЛТ</b><p>Ангиллаар шүүж, бүтээгдэхүүнээ хурдан олоорой.</p></div>
+ <div class="benefit"><b>02 · ИЛ ТОД ҮНЭ</b><p>Бүтээгдэхүүн бүрийн үнийг төгрөгөөр харуулна.</p></div>
+ <div class="benefit"><b>03 · ТУСЛАМЖ</b><p>Хэмжээ, хүргэлт, захиалгын талаар холбогдох мэдээллээ энд байршуулна.</p></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><div class="brand">SOLUUN</div><p>ӨӨРИЙН ХЭВ МАЯГАА БҮТЭЭ.</p></div><p>© <span id="year"></span> SOLUUN · Холбоо барих мэдээлэл нэмэгдэнэ.</p></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="dialog"><button class="close" onclick="closeCart()">ХААХ ✕</button><h2>Таны сагс</h2><div id="cartItems"></div><div class="lineitem"><b>Нийт дүн</b><b id="total">0₮</b></div><button class="checkout" onclick="alert('Энэ бол загвар хувилбар. Бодит захиалга болон төлбөрийн үйлчилгээ хараахан холбогдоогүй.')">ЗАХИАЛГА ҮРГЭЛЖЛҮҮЛЭХ</button><div class="disclaimer">Туршилтын загвар: бодит төлбөр авахгүй. Нийтэд нээхээс өмнө барааны бодит зураг, үнэ, размер, хүргэлт, холбоо барих мэдээлэл болон зөвшөөрөгдсөн төлбөрийн үйлчилгээ холбох шаардлагатай.</div></div></div>
+<script>
+const products=[
+{name:"Суурь футболк",cat:"Эрэгтэй",price:45000,emoji:"👕",tag:"ШИНЭ"},
+{name:"Өдөр тутмын цамц",cat:"Эмэгтэй",price:59000,emoji:"👚",tag:"ОНЦЛОХ"},
+{name:"Oversize худи",cat:"Эрэгтэй",price:89000,emoji:"🧥",tag:""},
+{name:"Энгийн цамц",cat:"Эмэгтэй",price:65000,emoji:"👗",tag:""},
+{name:"Малгай",cat:"Аксессуар",price:29000,emoji:"🧢",tag:""},
+{name:"Мөрөвчтэй цүнх",cat:"Аксессуар",price:52000,emoji:"👜",tag:""}
+];
+let selected="Бүгд",cart=[];
+const fmt=n=>n.toLocaleString("mn-MN")+"₮";
+function render(){
+ const list=products.map((p,i)=>({...p,i})).filter(p=>selected==="Бүгд"||p.cat===selected);
+ document.getElementById("shown").textContent=list.length+" бүтээгдэхүүн";
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="pic"><span class="emoji">${p.emoji}</span>${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="details"><h3>${p.name}</h3><p>${p.cat} · SOLUUN</p><div class="price">${fmt(p.price)}</div><button class="add" onclick="add(${p.i})">＋ САГСАНД НЭМЭХ</button></div></article>`).join("");
+}
+function setFilter(v,el){selected=v;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.textContent.trim()==={"Бүгд":"БҮГД","Эрэгтэй":"ЭРЭГТЭЙ","Эмэгтэй":"ЭМЭГТЭЙ","Аксессуар":"АКСЕССУАР"}[v]));render()}
+function add(i){cart.push(products[i]);document.getElementById("count").textContent=cart.length}
+function openCart(){document.getElementById("overlay").style.display="flex";document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="lineitem"><span>${p.name}</span><b>${fmt(p.price)}</b></div>`).join(""):"Таны сагс хоосон байна.";document.getElementById("total").textContent=fmt(cart.reduce((s,p)=>s+p.price,0))}
+function closeCart(){document.getElementById("overlay").style.display="none"}
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script></body></html>
